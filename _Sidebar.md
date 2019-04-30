@@ -1,3 +1,3 @@
-* [Home](#)
-* [Git](#)
+* [[Home|home]]
+* [[Git|git]]
 * Webpack
