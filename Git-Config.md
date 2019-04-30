@@ -10,4 +10,4 @@ When running Git, it's easier on you to store some things in a `.gitconfig` file
   * **Local**: `./<project folder>/.git/config`
 * Unix / MacOS
   * **Global**: `~/.gitconfig`
- * **Local**: `./<project folder>/.git/config`
+  * **Local**: `./<project folder>/.git/config`
