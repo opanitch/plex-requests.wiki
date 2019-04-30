@@ -56,3 +56,7 @@ git merge origin/master
 git add . # or <FILE/DIRECTORY NAMES>
 git commit -m "merge master"
 ```
+5. Push the merged changes
+```
+git push
+```
