@@ -42,22 +42,22 @@ Now we can add some aliases to your profile to make our life a little easier.  F
     pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
     # sync ;
     # syncs forked repo with upstream/master
-	sync = "!f() { : sync ; \
+    sync = "!f() { : sync ; \
                 trap 'echo ERROR: Sync Operation failed; return' ERR; \
                 if [[ $1 != \"\" ]]; then \
                     echo Checking out master branch...; \
-                    git fetch upstream && git checkout master; \
+                    git fetch origin && git checkout master; \
                     if [ $1 == \"reset\" ]; then \
                         echo Resetting...; \
-                        git reset --hard upstream/master; \
+                        git reset --hard origin/master; \
                     elif [ $1 == \"rebase\" ]; then \
                         echo Rebasing...; \
-                        git rebase upstream/master; \
+                        git rebase origin/master; \
                     else \
                         echo Invalid Sync option; \
                         exit 1; \
                     fi; \
-		            git push origin master --force; \
+		    git push origin master --force; \
                 else \
                     echo No Sync option found. Use either *reset* or *rebase* to sync your fork; \
                     exit 1; \
@@ -95,22 +95,22 @@ Now we can add some aliases to your profile to make our life a little easier.  F
     pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
     # sync ;
     # syncs forked repo with upstream/master
-	sync = "!f() { : sync ; \
+    sync = "!f() { : sync ; \
                 trap 'echo ERROR: Sync Operation failed; return' ERR; \
                 if [[ $1 != \"\" ]]; then \
                     echo Checking out master branch...; \
-                    git fetch upstream && git checkout master; \
+                    git fetch origin && git checkout master; \
                     if [ $1 == \"reset\" ]; then \
                         echo Resetting...; \
-                        git reset --hard upstream/master; \
+                        git reset --hard origin/master; \
                     elif [ $1 == \"rebase\" ]; then \
                         echo Rebasing...; \
-                        git rebase upstream/master; \
+                        git rebase origin/master; \
                     else \
                         echo Invalid Sync option; \
                         exit 1; \
                     fi; \
-		            git push origin master --force; \
+		    git push origin master --force; \
                 else \
                     echo No Sync option found. Use either *reset* or *rebase* to sync your fork; \
                     exit 1; \
