@@ -37,8 +37,8 @@ Now we can add some aliases to your profile to make our life a little easier.  F
     l19 = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all -19
     lsd = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all --simplify-by-decoration
     # pr
-    # pulls specific PR and creates a new local branch for testing
-    # ex: git pr 331
+    # pulls specific PR from <SOURCE> and creates a new local branch for testing
+    # ex: git pr origin 331
     pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
     # sync ;
     # syncs forked repo with upstream/master
@@ -90,8 +90,8 @@ Now we can add some aliases to your profile to make our life a little easier.  F
     l19 = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all -19
     lsd = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all --simplify-by-decoration
     # pr
-    # pulls specific PR and creates a new local branch for testing
-    # ex: git pr 331
+    # pulls specific PR from <SOURCE> and creates a new local branch for testing
+    # ex: git pr origin 331
     pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
     # sync ;
     # syncs forked repo with upstream/master
