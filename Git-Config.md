@@ -12,7 +12,7 @@ When running Git, it's easier on you to store some things in a `.gitconfig` file
   * **Global**: `~/.gitconfig`
   * **Local**: `./<project folder>/.git/config`
 
-Let's make sure our basic git credentials are listed to save time later.  Place these settings wherever fits your case.
+Let's make sure our basic git credentials are listed to save time later.  Place these settings wherever fits your case.  For instance, you can place `user` section in the local config and leave the `alias` section on its own in the global config.
 
 ```
 [user]
@@ -70,6 +70,7 @@ Now we can add some aliases to your profile to make our life a little easier.  F
 ```
 
 ## Full File
+`~/.gitconfig`
 ```
 [user]
     name = <your name>
