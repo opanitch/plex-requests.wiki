@@ -1,4 +1,4 @@
 * [[Home|home]]
 * [[Git|git]]
-** [[Git Config|git-config]]
+  * [[Git Config|git-config]]
 * Webpack
