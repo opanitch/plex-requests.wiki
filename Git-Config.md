@@ -11,3 +11,112 @@ When running Git, it's easier on you to store some things in a `.gitconfig` file
 * Unix / MacOS
   * **Global**: `~/.gitconfig`
   * **Local**: `./<project folder>/.git/config`
+
+Let's make sure our basic git credentials are listed to save time later.  Place these settings wherever fits your case.
+
+```
+[user]
+    name = <your name>
+    email = <your github email>
+```
+
+Now we can add some aliases to your profile to make our life a little easier.  Feel free to add more to your own profile and make suggestions to this article.
+
+```
+[alias]
+    s = status
+    co = checkout
+    br = branch
+    # log ;
+    lg = log --oneline --graph --decorate --prety=format: %Cgreen(%cr)
+    l = log -C --decorate
+    ls = log -C --stat --decorate
+    lsp = log -C --stat -p --decorate
+    lg = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s'
+    lga = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all
+    l19 = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all -19
+    lsd = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all --simplify-by-decoration
+    # pr
+    # pulls specific PR and creates a new local branch for testing
+    # ex: git pr 331
+    pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
+    # sync ;
+    # syncs forked repo with upstream/master
+	sync = "!f() { : sync ; \
+                trap 'echo ERROR: Sync Operation failed; return' ERR; \
+                if [[ $1 != \"\" ]]; then \
+                    echo Checking out master branch...; \
+                    git fetch upstream && git checkout master; \
+                    if [ $1 == \"reset\" ]; then \
+                        echo Resetting...; \
+                        git reset --hard upstream/master; \
+                    elif [ $1 == \"rebase\" ]; then \
+                        echo Rebasing...; \
+                        git rebase upstream/master; \
+                    else \
+                        echo Invalid Sync option; \
+                        exit 1; \
+                    fi; \
+		            git push origin master --force; \
+                else \
+                    echo No Sync option found. Use either *reset* or *rebase* to sync your fork; \
+                    exit 1; \
+                fi; \
+            }; f"
+    # NEW review ;
+    # pushes pr to origin
+    # ex: git review PR-1234
+    review = "!f() { git push -u origin $1; }; f"
+```
+
+## Full File
+```
+[user]
+    name = <your name>
+    email = <your github email>
+
+[alias]
+    s = status
+    co = checkout
+    br = branch
+    # log ;
+    lg = log --oneline --graph --decorate --prety=format: %Cgreen(%cr)
+    l = log -C --decorate
+    ls = log -C --stat --decorate
+    lsp = log -C --stat -p --decorate
+    lg = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s'
+    lga = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all
+    l19 = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all -19
+    lsd = log --graph '--pretty=tformat:%Cblue%h%Creset %Cgreen%ar%Creset %Cblue%d%Creset %s' --all --simplify-by-decoration
+    # pr
+    # pulls specific PR and creates a new local branch for testing
+    # ex: git pr 331
+    pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
+    # sync ;
+    # syncs forked repo with upstream/master
+	sync = "!f() { : sync ; \
+                trap 'echo ERROR: Sync Operation failed; return' ERR; \
+                if [[ $1 != \"\" ]]; then \
+                    echo Checking out master branch...; \
+                    git fetch upstream && git checkout master; \
+                    if [ $1 == \"reset\" ]; then \
+                        echo Resetting...; \
+                        git reset --hard upstream/master; \
+                    elif [ $1 == \"rebase\" ]; then \
+                        echo Rebasing...; \
+                        git rebase upstream/master; \
+                    else \
+                        echo Invalid Sync option; \
+                        exit 1; \
+                    fi; \
+		            git push origin master --force; \
+                else \
+                    echo No Sync option found. Use either *reset* or *rebase* to sync your fork; \
+                    exit 1; \
+                fi; \
+            }; f"
+    # NEW review ;
+    # pushes pr to origin
+    # ex: git review PR-1234
+    review = "!f() { git push -u origin $1; }; f"
+```
