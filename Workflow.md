@@ -5,7 +5,10 @@
 ## What Workflow We Follow
 
 When starting a new User Story or Feature, follow the instructions below:
+
 **Note**: I will be using `Git aliases` as defined in [[Git Config|git-config]]
+
+**Note**: If this is your first time here, make sure you have cloned the repo to your directory first
 
 1. Update local master
 ```
