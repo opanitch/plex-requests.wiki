@@ -1,0 +1,55 @@
+## What is a Workflow?
+
+
+
+## What Workflow We Follow
+
+When starting a new User Story or Feature, follow the instructions below:
+**Note**: I will be using `Git aliases` as defined in [[Git Config|git-config]]
+
+1. Update local master
+```
+git sync reset
+```
+2. Create a new branch from master
+```
+git co -b <BRANCH NAME>
+```
+3. Make your code changes
+4. Commit your changes to your branch
+```
+git add . # or <FILE/DIRECTORY NAMES>
+git commit -m "<COMMIT MESSAGE>"
+```
+7. Initial Push (Submit) of PR
+```
+git review <BRANCH NAME>
+```
+8. Subsequent PR Pushes
+```
+git add . # or <FILE/DIRECTORY NAMES>
+git commit -m "<COMMIT MESSAGE>"
+git push
+```
+
+### Merge Conflicts
+
+If you find your PR is stuck behind a merge conflict, do the following:
+
+1. Make sure your master branch is up to date.  First, stash any changes you have yet to commit, then run
+```
+git sync reset
+```
+2. Checkout the branch of the PR
+```
+git co <BRANCH NAME>
+```
+3. Merge new commits in to local branch
+```
+git merge origin/master
+```
+4. Resolve conflicts listed in Terminal, stage the updated files, and commit the result
+```
+git add . # or <FILE/DIRECTORY NAMES>
+git commit -m "merge master"
+```
