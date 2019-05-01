@@ -1,6 +1,8 @@
 ## What is a Workflow?
 
+A Workflow is the process in which we create code locally, push it to the next environment for testing, and finally on to production for the User to see.
 
+Due to the small size of this project at the current time, our Workflow will be relatively simple.  For now, we will only have a `local` -> `dev` workflow until we are ready to move to hosting a live app.
 
 ## What Workflow We Follow
 
