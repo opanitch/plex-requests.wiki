@@ -41,7 +41,7 @@ Now we can add some aliases to your profile to make our life a little easier.  F
     # ex: git pr origin 331
     pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
     # sync ;
-    # syncs forked repo with upstream/master
+    # syncs forked repo with origin/master
     sync = "!f() { : sync ; \
                 trap 'echo ERROR: Sync Operation failed; return' ERR; \
                 if [[ $1 != \"\" ]]; then \
@@ -94,7 +94,7 @@ Now we can add some aliases to your profile to make our life a little easier.  F
     # ex: git pr origin 331
     pr = "!f() { git fetch $1 pull/$2/head:PR-$2; git checkout PR-$2; }; f"
     # sync ;
-    # syncs forked repo with upstream/master
+    # syncs forked repo with origin/master
     sync = "!f() { : sync ; \
                 trap 'echo ERROR: Sync Operation failed; return' ERR; \
                 if [[ $1 != \"\" ]]; then \
