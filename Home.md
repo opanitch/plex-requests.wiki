@@ -7,6 +7,6 @@ The Drobo5N Plex Library run by Plex user `opanitch` is pretty popular with its 
 Create a web app which Users from Drobo5N Plex Library can make new requests to be stored in the app.
 
 **Features**: (to be linked to their own page in the future)
-* A **Submission Form** allows Users to make a _Request_ for additions to the Plex Library.
-* A **Request List** to show the current list of _Requests_ still not fulfilled.
-* A **Library List** to allow Users to quickly search/sort _Plex Library Items_ without opening the Plex App
+* A **Submission Form** allows Users to make a _`Request`_ for additions to the Plex Library.
+* A **Request List** to show the current list of _`Requests`_ still not fulfilled.
+* A **Library List** to allow Users to quickly search/sort _`Plex Library Items`_ without opening the Plex App
