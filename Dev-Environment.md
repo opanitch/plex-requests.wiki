@@ -6,7 +6,8 @@ The most important part of this project - other than the code itself - is the en
 **Unix / MacOS**
 * https://github.com/nvm-sh/nvm#installation-and-update
 
-Then do the following:<br />
+
+Then do the following:
 * Navigate to the project folder
 * Run `nvm use`
 * if the version is not installed, run `nvm install 10.15.3`
