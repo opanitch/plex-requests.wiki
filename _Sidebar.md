@@ -3,6 +3,4 @@
   * [[Git Config|git-config]]
   * [[Project Workflow|workflow]]
 * [[Dev Environment|dev-environment]]
-  * [[NVM|nvm]]
-  * [[Node & NPM|node-npm]]
 * [[Webpack|webpack]]
